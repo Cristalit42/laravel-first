@@ -1,13 +1,6 @@
-<!DOCTYPE html>
-<html lang="ru">
-
-<head>
-    <meta charset="UTF-8">
-    <title>Обо мне</title>
-</head>
-
-<body>
-    <h1>Обо мне</h1>
+<x-layout>
+    <x-slot:title>Обо мне</x-slot:title>
+    <h1>Обо мне</h1> 
 
     <ul>
         <li>
@@ -20,6 +13,4 @@
             Блю блю блю
         </li>
     </ul>
-</body>
-
-</html>
+</x-layout>
