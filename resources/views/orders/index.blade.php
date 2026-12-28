@@ -20,7 +20,10 @@
 
         @foreach ($orders as $order)
             <li style="color: {{ $colors[$order['status']] ?? 'gray' }}">
-                {{ $order['client'] }} - {{ $order['price'] }} Р
+                <a href="/orders/{{ $order['id'] }}">
+                    {{ $order['client'] }}
+                </a>
+                - {{ $order['price'] }} Р
             </li>
         @endforeach
     </ul>
