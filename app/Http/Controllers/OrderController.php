@@ -2,35 +2,38 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Order;
+
 class OrderController extends Controller
 {
 
 
     public function index()
     {
-        $orders = $this->getOrders();
-        $ordersSum = array_sum(array_column($orders, 'price'));
+        $orders = Order::latest()->get();
+        $ordersSum = Order::sum('price');
 
         return view('orders.index', compact('orders', 'ordersSum'));
     }
 
     public function show($id)
     {
-        $order = collect($this->getOrders())->firstWhere('id', $id);
-
-        if (!$order) {
-            abort(404);
-        }
+        $order = Order::findOrFail($id);
 
         return view('orders.show', compact('order'));
     }
 
-    private function getOrders(): array
+    public function byStatus($status)
     {
-        return [
-            ['client' => 'ДИСЕНТ', 'price' => 15000, 'status' => 'В работе', 'id' => 1],
-            ['client' => 'Марди Гра', 'price' => 8000, 'status' => 'Готов', 'id' => 2],
-            ['client' => 'Завод 24', 'price' => 12000, 'status' => 'Не приступал', 'id' => 3],
-        ];
+        $allowed = ['Готов', 'В работе', 'Не приступал'];
+
+        if (!in_array($status, $allowed)) {
+            abort(404);
+        }
+
+        $orders = Order::where('status', $status)->latest()->get();
+        $ordersSum = $orders->sum('price');
+
+        return view('orders.index', compact('orders', 'ordersSum'));
     }
 }

@@ -4,17 +4,20 @@
 
     <ul>
 
-        @foreach ($orders as $order)
+        @forelse ($orders as $order)
             <li>
-                <a href="/orders/{{ $order['id'] }}">
-                    {{ $order['client'] }}
+                <a href="/orders/{{ $order->id }}">
+                    {{ $order->client }}
                 </a>
                 -
-                <x-price :amount="$order['price']" />
+                <x-price :amount="$order->price" />
 
-                <x-order-status :status="$order['status']" />
+                <x-order-status :status="$order->status" />
             </li>
-        @endforeach
+
+        @empty
+            <li>Заказов пока нет</li>
+        @endforelse
     </ul>
     <p>Сумма заказов: <x-price :amount="$ordersSum" /></p>
 </x-layout>

@@ -11,6 +11,8 @@ Route::get('/', function () {
 
 Route::get('/orders', [OrderController::class, 'index']);
 
-Route::get('/orders/{id}', [OrderController::class, 'show']);
+Route::get('/orders/{id}', [OrderController::class, 'show'])->whereNumber('id');
+
+Route::get('/orders/status/{status}', [OrderController::class, 'byStatus']);
 
 Route::get('/about', [PageController::class, 'about']);
