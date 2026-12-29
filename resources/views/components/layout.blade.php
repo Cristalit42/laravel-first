@@ -13,6 +13,10 @@
     </nav>
 
     <main>
+        @if (session('success'))
+            <p style="color: green">{{ session('success') }}</p>
+        @endif
+
         {{ $slot }}
     </main>
 </body>

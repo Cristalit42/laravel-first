@@ -19,5 +19,7 @@
             <li>Заказов пока нет</li>
         @endforelse
     </ul>
+
+    <a href="/orders/create">Создать заказ</a>
     <p>Сумма заказов: <x-price :amount="$ordersSum" /></p>
 </x-layout>
