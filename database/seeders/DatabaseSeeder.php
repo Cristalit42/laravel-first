@@ -26,5 +26,7 @@ class DatabaseSeeder extends Seeder
         Order::create(['client' => 'ДИСЕНТ', 'price' => 15000, 'status' => 'В работе']);
         Order::create(['client' => 'Марди Гра', 'price' => 8000, 'status' => 'Готов']);
         Order::create(['client' => 'Завод 24', 'price' => 12000, 'status' => 'Не приступал']);
+
+$this->call(ClientSeeder::class);
     }
 }

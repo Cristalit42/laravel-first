@@ -10,6 +10,7 @@
     <nav>
         <a href="/orders">Заказы</a> |
         <a href="/about">Обо мне</a>
+        <a href="/clients">Клиенты</a>
     </nav>
 
     <main>
