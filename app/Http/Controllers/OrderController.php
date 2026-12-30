@@ -3,7 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Order;
-use Illuminate\Http\Request;
+use App\Http\Requests\OrderRequest;
 
 class OrderController extends Controller
 {
@@ -17,10 +17,8 @@ class OrderController extends Controller
         return view('orders.index', compact('orders', 'ordersSum'));
     }
 
-    public function show($id)
+    public function show(Order $order)
     {
-        $order = Order::findOrFail($id);
-
         return view('orders.show', compact('order'));
     }
 
@@ -43,24 +41,29 @@ class OrderController extends Controller
         return view('orders.create');
     }
 
-    public function store(Request $request)
+    public function store(OrderRequest $request)
     {
-        $validated = $request->validate(
-            [
-                'client' => 'required|string|max:255',
-                'price' => 'required|integer|min:1',
-                'status' => 'required|in:Не приступал,В работе,Готов',
-            ],
-            [],
-            [
-                'client' => 'клиент',
-                'price' => 'цена',
-                'status' => 'статус',
-            ]
-        );
-
-        $order = Order::create($validated);
+        $order = Order::create($request->validated());
 
         return redirect('/orders/' . $order->id)->with('success', 'Заказ создан');
+    }
+
+    public function edit(Order $order)
+    {
+        return view('orders.edit', compact('order'));
+    }
+
+    public function update(OrderRequest $request, Order $order)
+    {
+        $order->update($request->validated());
+
+        return redirect('/orders/' . $order->id)->with('success', 'Заказ обновлен');
+    }
+
+    public function destroy(Order $order)
+    {
+        $order->delete();
+
+        return redirect('/orders')->with('success', 'Заказ удален');
     }
 }
